@@ -17,6 +17,7 @@ jobs:
       - name: Preparar SDK
         run: |
           rm -f local.properties
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platforms;android-28" "build-tools;29.0.2"
 
